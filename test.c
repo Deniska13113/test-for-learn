@@ -4,6 +4,7 @@ struct inf
 {
 	int x;
 	int y;
+	int z;
 };
 struct inf *vid_pam()
 {
