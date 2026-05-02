@@ -45,7 +45,7 @@ int main()
 
 
 	
-#if 0
+#if 1
 	for(short i = 0;i<chislo+1;i++)
 	{
 		printf("%hu ",mas[i]);
