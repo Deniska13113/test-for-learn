@@ -3,6 +3,7 @@
 struct inf
 {
 	int x;
+	int y;
 };
 struct inf *vid_pam()
 {
