@@ -13,10 +13,8 @@ int main()
 		{
 			num++;
 			if(((num)%5) == 0)
-			{
 				printf("%d ",num);
 				
-			}
 		}
 	}	
 
