@@ -7,19 +7,22 @@ char *strcat_r(char *dest,char *src,int *bufsz)
 	int a = sizeof_str(dest),b = sizeof_str(src);
 	if((a+b)>*bufsz)
 	{
-		char *new = realloc(dest,(14));
+		char *new = realloc(dest,a+b+1);
 		if(new!=NULL)
 		{
+			dest = new;
 			strcat(dest,src);
 			return dest;
 		}
 		else 
 			{
 				printf("no");
+				free(dest);
 				abort();
 			}
 	}
-	return strcat(dest,src);
+	strcat(dest,src);
+	return dest;
 }
 int sizeof_str(char *str)
 {
@@ -34,8 +37,10 @@ int sizeof_str(char *str)
 
 int main()
 {
-	char *str1 = "Hello,";
+	char *str1 = calloc(6,sizeof(char));
+	strcpy(str1,"Hello");
 	char *str2 = ",world!";
 	int bufsuze = 6;
 	str1 = strcat_r(str1,str2,&bufsuze);
+	printf("%s",str1);
 }
