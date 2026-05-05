@@ -5,11 +5,12 @@
 
 void reverse(char *mseg,char *uk,unsigned short num)
 {
-	for(int i = num;i>0;--i)
+	
+	for(int i = 0;i<num/2+1;i++)
 	{
 		char tmp = uk[num-i];
-		uk[i-1] = uk[num-i];
-		uk[num-i] = tmp;
+		uk[num-i] = uk[i];
+		uk[i] = tmp;
 	}
 }
 
@@ -17,17 +18,29 @@ void reverse(char *mseg,char *uk,unsigned short num)
 int main()
 {
 	unsigned short num1,num2;
+	char a=0;
 	scanf("%u",&num1);
 	char * mes1 = calloc(num1+1,sizeof(char));
-	for(int i = 0;i<num1;++i)
-		scanf("%s",mes1);
+	for(int i = 0;i<num1+1;++i)
+	{
+		scanf("%c",&a);
+		mes1[i] = a;
+	}
 	scanf("%u",&num2);
 	char *mes2 = calloc(num2+1,sizeof(char));
-	for(int i = 0;i<num2;++i)
-		scanf("%s",mes2);
-	char *uk = strstr(mes1,mes2);
-	reverse(mes2,uk,num2);
-	for(int i =0;i<num2;++i)
-		printf("%c",mes2[i]);
+	for(int i = 0;i<num2+1;++i)
+	{
+		scanf("%c",&a);
+		mes2[i] = a;
+	}
+	char *uk = strstr(mes2,mes1);
+	if(uk)
+	{
+		reverse(mes2,uk,num1);
+		for(int i =0;i<num2;++i)
+			printf("%c",mes2[i]);
+	}
+	free(mes1);
+	free(mes2);
 	
 }
