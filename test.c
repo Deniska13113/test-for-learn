@@ -5,6 +5,7 @@ struct inf
 	int x;
 	int y;
 	int z;
+	int v;
 };
 struct inf *vid_pam()
 {
